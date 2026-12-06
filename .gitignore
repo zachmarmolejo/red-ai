@@ -22,8 +22,8 @@ env/
 .env
 .env.local
 
-# Output
-output/
+# Output (top-level only, not src/red_ai/output/)
+/output/
 *.log
 
 # OS

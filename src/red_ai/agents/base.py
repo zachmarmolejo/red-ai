@@ -81,9 +81,12 @@ class Agent:
     def system_prompt(self) -> str:
         """Load the system prompt from the prompts directory."""
         if self._system_prompt is None:
-            prompt_path = PROMPTS_DIR / self.prompt_file
-            if prompt_path.exists():
-                self._system_prompt = prompt_path.read_text()
+            if self.prompt_file:
+                prompt_path = PROMPTS_DIR / self.prompt_file
+                if prompt_path.is_file():
+                    self._system_prompt = prompt_path.read_text()
+                else:
+                    self._system_prompt = "You are a helpful security analysis assistant."
             else:
                 self._system_prompt = "You are a helpful security analysis assistant."
         return self._system_prompt

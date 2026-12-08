@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from red_ai.agents.base import Agent
-from red_ai.providers.base import ToolDefinition
+
+if TYPE_CHECKING:
+    from red_ai.providers.base import ToolDefinition
 
 
 class ReportAgent(Agent):

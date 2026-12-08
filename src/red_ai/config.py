@@ -2,15 +2,17 @@
 
 from __future__ import annotations
 
-from enum import Enum
-from pathlib import Path
-from typing import Optional
+from enum import StrEnum
+from typing import TYPE_CHECKING
 
 from pydantic import Field
 from pydantic_settings import BaseSettings
 
+if TYPE_CHECKING:
+    from pathlib import Path
 
-class ProviderName(str, Enum):
+
+class ProviderName(StrEnum):
     """Supported LLM providers."""
 
     ANTHROPIC = "anthropic"
@@ -23,12 +25,12 @@ class Settings(BaseSettings):
     model_config = {"env_prefix": "RED_AI_", "env_file": ".env", "extra": "ignore"}
 
     # API keys (no prefix — standard env var names)
-    anthropic_api_key: Optional[str] = Field(
+    anthropic_api_key: str | None = Field(
         default=None,
         alias="ANTHROPIC_API_KEY",
         description="Anthropic API key for Claude models",
     )
-    openai_api_key: Optional[str] = Field(
+    openai_api_key: str | None = Field(
         default=None,
         alias="OPENAI_API_KEY",
         description="OpenAI API key",
@@ -49,14 +51,14 @@ class Settings(BaseSettings):
     )
 
     # Optional tool keys
-    shodan_api_key: Optional[str] = Field(
+    shodan_api_key: str | None = Field(
         default=None,
         alias="SHODAN_API_KEY",
         description="Shodan API key for OSINT enrichment",
     )
 
     # Paths
-    wordlist_path: Optional[Path] = Field(
+    wordlist_path: Path | None = Field(
         default=None,
         description="Custom wordlist path for subdomain brute-forcing",
     )
@@ -64,4 +66,4 @@ class Settings(BaseSettings):
 
 def load_settings() -> Settings:
     """Load settings from environment and .env file."""
-    return Settings()  # type: ignore[call-arg]
+    return Settings()

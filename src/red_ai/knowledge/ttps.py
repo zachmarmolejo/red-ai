@@ -4,79 +4,124 @@ from __future__ import annotations
 
 from typing import Any
 
+
+def _ttp(tid: str, name: str, tactic: str) -> dict[str, str]:
+    return {"id": tid, "name": name, "tactic": tactic}
+
+
 # Mapping of common recon findings to likely ATT&CK techniques
 SERVICE_TTP_MAP: dict[str, list[dict[str, str]]] = {
     "ssh": [
-        {"id": "T1021.004", "name": "Remote Services: SSH", "tactic": "lateral-movement"},
-        {"id": "T1110", "name": "Brute Force", "tactic": "credential-access"},
+        _ttp("T1021.004", "Remote Services: SSH", "lateral-movement"),
+        _ttp("T1110", "Brute Force", "credential-access"),
     ],
     "rdp": [
-        {"id": "T1021.001", "name": "Remote Services: RDP", "tactic": "lateral-movement"},
-        {"id": "T1110", "name": "Brute Force", "tactic": "credential-access"},
+        _ttp("T1021.001", "Remote Services: RDP", "lateral-movement"),
+        _ttp("T1110", "Brute Force", "credential-access"),
     ],
     "smb": [
-        {"id": "T1021.002", "name": "Remote Services: SMB/Windows Admin Shares", "tactic": "lateral-movement"},
-        {"id": "T1570", "name": "Lateral Tool Transfer", "tactic": "lateral-movement"},
+        _ttp(
+            "T1021.002",
+            "Remote Services: SMB/Windows Admin Shares",
+            "lateral-movement",
+        ),
+        _ttp("T1570", "Lateral Tool Transfer", "lateral-movement"),
     ],
     "http": [
-        {"id": "T1190", "name": "Exploit Public-Facing Application", "tactic": "initial-access"},
-        {"id": "T1595.002", "name": "Active Scanning: Vulnerability Scanning", "tactic": "reconnaissance"},
+        _ttp("T1190", "Exploit Public-Facing Application", "initial-access"),
+        _ttp(
+            "T1595.002",
+            "Active Scanning: Vulnerability Scanning",
+            "reconnaissance",
+        ),
     ],
     "https": [
-        {"id": "T1190", "name": "Exploit Public-Facing Application", "tactic": "initial-access"},
-        {"id": "T1595.002", "name": "Active Scanning: Vulnerability Scanning", "tactic": "reconnaissance"},
+        _ttp("T1190", "Exploit Public-Facing Application", "initial-access"),
+        _ttp(
+            "T1595.002",
+            "Active Scanning: Vulnerability Scanning",
+            "reconnaissance",
+        ),
     ],
     "ftp": [
-        {"id": "T1078", "name": "Valid Accounts", "tactic": "initial-access"},
-        {"id": "T1110", "name": "Brute Force", "tactic": "credential-access"},
+        _ttp("T1078", "Valid Accounts", "initial-access"),
+        _ttp("T1110", "Brute Force", "credential-access"),
     ],
     "smtp": [
-        {"id": "T1566", "name": "Phishing", "tactic": "initial-access"},
-        {"id": "T1114", "name": "Email Collection", "tactic": "collection"},
+        _ttp("T1566", "Phishing", "initial-access"),
+        _ttp("T1114", "Email Collection", "collection"),
     ],
     "dns": [
-        {"id": "T1071.004", "name": "Application Layer Protocol: DNS", "tactic": "command-and-control"},
-        {"id": "T1568", "name": "Dynamic Resolution", "tactic": "command-and-control"},
+        _ttp(
+            "T1071.004",
+            "Application Layer Protocol: DNS",
+            "command-and-control",
+        ),
+        _ttp("T1568", "Dynamic Resolution", "command-and-control"),
     ],
     "ldap": [
-        {"id": "T1087.002", "name": "Account Discovery: Domain Account", "tactic": "discovery"},
-        {"id": "T1069.002", "name": "Permission Groups Discovery: Domain Groups", "tactic": "discovery"},
+        _ttp("T1087.002", "Account Discovery: Domain Account", "discovery"),
+        _ttp(
+            "T1069.002",
+            "Permission Groups Discovery: Domain Groups",
+            "discovery",
+        ),
     ],
     "kerberos": [
-        {"id": "T1558", "name": "Steal or Forge Kerberos Tickets", "tactic": "credential-access"},
-        {"id": "T1558.003", "name": "Kerberoasting", "tactic": "credential-access"},
+        _ttp(
+            "T1558",
+            "Steal or Forge Kerberos Tickets",
+            "credential-access",
+        ),
+        _ttp("T1558.003", "Kerberoasting", "credential-access"),
     ],
     "mysql": [
-        {"id": "T1190", "name": "Exploit Public-Facing Application", "tactic": "initial-access"},
-        {"id": "T1505", "name": "Server Software Component", "tactic": "persistence"},
+        _ttp("T1190", "Exploit Public-Facing Application", "initial-access"),
+        _ttp("T1505", "Server Software Component", "persistence"),
     ],
     "mssql": [
-        {"id": "T1190", "name": "Exploit Public-Facing Application", "tactic": "initial-access"},
-        {"id": "T1505", "name": "Server Software Component", "tactic": "persistence"},
+        _ttp("T1190", "Exploit Public-Facing Application", "initial-access"),
+        _ttp("T1505", "Server Software Component", "persistence"),
     ],
     "vnc": [
-        {"id": "T1021.005", "name": "Remote Services: VNC", "tactic": "lateral-movement"},
+        _ttp("T1021.005", "Remote Services: VNC", "lateral-movement"),
     ],
     "winrm": [
-        {"id": "T1021.006", "name": "Remote Services: Windows Remote Management", "tactic": "lateral-movement"},
+        _ttp(
+            "T1021.006",
+            "Remote Services: Windows Remote Management",
+            "lateral-movement",
+        ),
     ],
 }
 
 # Technology to TTP mapping
 TECH_TTP_MAP: dict[str, list[dict[str, str]]] = {
     "WordPress": [
-        {"id": "T1190", "name": "Exploit Public-Facing Application", "tactic": "initial-access"},
-        {"id": "T1059.007", "name": "Command and Scripting Interpreter: JavaScript", "tactic": "execution"},
+        _ttp("T1190", "Exploit Public-Facing Application", "initial-access"),
+        _ttp(
+            "T1059.007",
+            "Command and Scripting Interpreter: JavaScript",
+            "execution",
+        ),
     ],
     "Apache": [
-        {"id": "T1190", "name": "Exploit Public-Facing Application", "tactic": "initial-access"},
+        _ttp("T1190", "Exploit Public-Facing Application", "initial-access"),
     ],
     "IIS": [
-        {"id": "T1505.003", "name": "Server Software Component: Web Shell", "tactic": "persistence"},
+        _ttp(
+            "T1505.003",
+            "Server Software Component: Web Shell",
+            "persistence",
+        ),
     ],
     "Tomcat": [
-        {"id": "T1190", "name": "Exploit Public-Facing Application", "tactic": "initial-access"},
-        {"id": "T1505.003", "name": "Server Software Component: Web Shell", "tactic": "persistence"},
+        _ttp("T1190", "Exploit Public-Facing Application", "initial-access"),
+        _ttp(
+            "T1505.003",
+            "Server Software Component: Web Shell",
+            "persistence",
+        ),
     ],
 }
 
@@ -104,7 +149,9 @@ def map_services_to_ttps(services: list[str]) -> list[dict[str, Any]]:
     return mapped
 
 
-def map_technologies_to_ttps(technologies: list[str]) -> list[dict[str, Any]]:
+def map_technologies_to_ttps(
+    technologies: list[str],
+) -> list[dict[str, Any]]:
     """Map detected technologies to likely ATT&CK techniques.
 
     Args:

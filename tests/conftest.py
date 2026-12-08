@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from red_ai.providers.base import Message, Response, ToolCall, ToolDefinition
+from red_ai.providers.base import Message, Response, ToolDefinition
 from red_ai.tools.registry import ToolRegistry
 
 
@@ -25,11 +25,13 @@ class MockProvider:
         tools: list[ToolDefinition] | None = None,
         system: str | None = None,
     ) -> Response:
-        self.calls.append({
-            "messages": messages,
-            "tools": tools,
-            "system": system,
-        })
+        self.calls.append(
+            {
+                "messages": messages,
+                "tools": tools,
+                "system": system,
+            }
+        )
         if self._call_count < len(self._responses):
             response = self._responses[self._call_count]
             self._call_count += 1

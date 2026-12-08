@@ -6,6 +6,7 @@ import asyncio
 import json
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import click
 from rich.console import Console
@@ -13,10 +14,13 @@ from rich.panel import Panel
 
 from red_ai.config import ProviderName, load_settings
 
+if TYPE_CHECKING:
+    from red_ai.providers.base import Provider
+
 console = Console()
 
 
-def _get_provider():  # type: ignore[no-untyped-def]
+def _get_provider() -> Provider:
     """Instantiate the configured LLM provider."""
     settings = load_settings()
 

@@ -77,13 +77,13 @@ class ToolRegistry:
 
     def register_defaults(self) -> None:
         """Register all built-in tools."""
+        from red_ai.knowledge.cve import CVELookup
+        from red_ai.knowledge.mitre import MITRELookup
         from red_ai.tools.nmap import NmapTool
         from red_ai.tools.nuclei import NucleiTool
         from red_ai.tools.osint import OSINTTool
         from red_ai.tools.subdomain import SubdomainTool
         from red_ai.tools.web_recon import WebReconTool
-        from red_ai.knowledge.cve import CVELookup
-        from red_ai.knowledge.mitre import MITRELookup
 
         self.register(NmapTool())
         self.register(SubdomainTool())

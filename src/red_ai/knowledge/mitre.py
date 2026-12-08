@@ -9,7 +9,9 @@ import httpx
 
 logger = logging.getLogger(__name__)
 
-ATTACK_API_URL = "https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json"
+ATTACK_API_URL = (
+    "https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json"
+)
 
 
 class MITRELookup:
@@ -44,7 +46,7 @@ class MITRELookup:
                 },
                 "keyword": {
                     "type": "string",
-                    "description": "Search keyword (e.g., 'credential dumping', 'lateral movement')",
+                    "description": ("Search keyword (e.g., 'credential dumping')"),
                 },
                 "tactic": {
                     "type": "string",

@@ -27,7 +27,10 @@ MCP_PROTOCOL_VERSION = "2024-11-05"
 MCP_TOOLS = [
     {
         "name": "recon_synthesize",
-        "description": "Run reconnaissance synthesis on a target domain or IP. Collects subdomain data, web technology fingerprints, and OSINT information.",
+        "description": (
+            "Run reconnaissance synthesis on a target domain or IP. "
+            "Collects subdomain data, web fingerprints, and OSINT."
+        ),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -38,7 +41,10 @@ MCP_TOOLS = [
     },
     {
         "name": "generate_attack_paths",
-        "description": "Generate prioritized attack paths from reconnaissance data. Analyzes the attack surface and maps to MITRE ATT&CK techniques.",
+        "description": (
+            "Generate prioritized attack paths from recon data. "
+            "Analyzes attack surface and maps to ATT&CK techniques."
+        ),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -52,7 +58,10 @@ MCP_TOOLS = [
     },
     {
         "name": "analyze_vulnerabilities",
-        "description": "Analyze scan results for vulnerabilities. Correlates findings with CVE data and provides severity ratings.",
+        "description": (
+            "Analyze scan results for vulnerabilities. "
+            "Correlates with CVE data and severity ratings."
+        ),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -81,7 +90,10 @@ MCP_TOOLS = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "technique_id": {"type": "string", "description": "ATT&CK technique ID (e.g., T1059)"},
+                "technique_id": {
+                    "type": "string",
+                    "description": "ATT&CK technique ID (e.g., T1059)",
+                },
                 "keyword": {"type": "string", "description": "Search keyword"},
                 "tactic": {"type": "string", "description": "Filter by tactic name"},
             },
@@ -106,11 +118,14 @@ class MCPServer:
         params = request.get("params", {})
 
         if method == "initialize":
-            return self._response(req_id, {
-                "protocolVersion": MCP_PROTOCOL_VERSION,
-                "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "red-ai", "version": "0.1.0"},
-            })
+            return self._response(
+                req_id,
+                {
+                    "protocolVersion": MCP_PROTOCOL_VERSION,
+                    "capabilities": {"tools": {"listChanged": False}},
+                    "serverInfo": {"name": "red-ai", "version": "0.1.0"},
+                },
+            )
         elif method == "tools/list":
             return self._response(req_id, {"tools": MCP_TOOLS})
         elif method == "tools/call":
@@ -121,9 +136,7 @@ class MCPServer:
         else:
             return self._error(req_id, -32601, f"Method not found: {method}")
 
-    async def _handle_tool_call(
-        self, req_id: Any, params: dict[str, Any]
-    ) -> dict[str, Any]:
+    async def _handle_tool_call(self, req_id: Any, params: dict[str, Any]) -> dict[str, Any]:
         """Handle a tools/call request."""
         tool_name = params.get("name", "")
         arguments = params.get("arguments", {})
@@ -143,14 +156,20 @@ class MCPServer:
                 return self._error(req_id, -32602, f"Unknown tool: {tool_name}")
 
             content = json.dumps(result, indent=2)
-            return self._response(req_id, {
-                "content": [{"type": "text", "text": content}],
-            })
+            return self._response(
+                req_id,
+                {
+                    "content": [{"type": "text", "text": content}],
+                },
+            )
         except Exception as e:
-            return self._response(req_id, {
-                "content": [{"type": "text", "text": f"Error: {e}"}],
-                "isError": True,
-            })
+            return self._response(
+                req_id,
+                {
+                    "content": [{"type": "text", "text": f"Error: {e}"}],
+                    "isError": True,
+                },
+            )
 
     async def _run_recon(self, arguments: dict[str, Any]) -> dict[str, Any]:
         """Run recon tools on target."""

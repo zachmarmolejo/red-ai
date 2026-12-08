@@ -87,7 +87,10 @@ class NucleiTool:
         if not self.auto_execute:
             return {
                 "command": cmd,
-                "note": "Nuclei command prepared. Set auto_execute=True or run manually and provide JSON output.",
+                "note": (
+                    "Nuclei command prepared. Set auto_execute=True "
+                    "or run manually and provide JSON output."
+                ),
             }
 
         if not shutil.which("nuclei"):

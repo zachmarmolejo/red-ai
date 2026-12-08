@@ -86,9 +86,7 @@ class OSINTTool:
         try:
             # Reverse lookup
             loop = asyncio.get_event_loop()
-            hostname, _, _ = await loop.run_in_executor(
-                None, socket.gethostbyaddr, data["ip"]
-            )
+            hostname, _, _ = await loop.run_in_executor(None, socket.gethostbyaddr, data["ip"])
             data["reverse_dns"] = hostname
         except (socket.herror, socket.gaierror, OSError):
             data["reverse_dns"] = None

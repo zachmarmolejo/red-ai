@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -28,7 +28,7 @@ def export_results(
     envelope: dict[str, Any] = {
         "version": "1.0",
         "tool": "red-ai",
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
         "data": data,
     }
 
@@ -46,15 +46,13 @@ def merge_results(*datasets: dict[str, Any]) -> dict[str, Any]:
     into a unified export.
     """
     merged: dict[str, Any] = {
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
         "sections": {},
     }
 
     for data in datasets:
         # Use a type hint from the data or the first key as section name
         section_type = data.get("_type", f"section_{len(merged['sections'])}")
-        merged["sections"][section_type] = {
-            k: v for k, v in data.items() if k != "_type"
-        }
+        merged["sections"][section_type] = {k: v for k, v in data.items() if k != "_type"}
 
     return merged

@@ -73,7 +73,7 @@ class NmapTool:
                 "scan_type": {
                     "type": "string",
                     "enum": ["syn", "connect", "version", "os"],
-                    "description": "Scan type: syn (SYN scan), connect (TCP connect), version (service detection), os (OS detection)",
+                    "description": ("Scan type: syn, connect, version, or os"),
                     "default": "version",
                 },
                 "xml_output": {
@@ -99,7 +99,10 @@ class NmapTool:
         if not self.auto_execute:
             return {
                 "command": cmd,
-                "note": "Nmap command prepared. Set auto_execute=True or run manually and provide XML output.",
+                "note": (
+                    "Nmap command prepared. Set auto_execute=True "
+                    "or run manually and provide XML output."
+                ),
             }
 
         if not shutil.which("nmap"):
@@ -167,13 +170,15 @@ class NmapTool:
                 state_elem = port_elem.find("state")
                 service_elem = port_elem.find("service")
 
+                st = state_elem
+                sv = service_elem
                 port = PortInfo(
                     port=int(port_elem.get("portid", "0")),
                     protocol=port_elem.get("protocol", "tcp"),
-                    state=state_elem.get("state", "unknown") if state_elem is not None else "unknown",
-                    service=service_elem.get("name", "") if service_elem is not None else "",
-                    product=service_elem.get("product", "") if service_elem is not None else "",
-                    version=service_elem.get("version", "") if service_elem is not None else "",
+                    state=(st.get("state", "unknown") if st is not None else "unknown"),
+                    service=(sv.get("name", "") if sv is not None else ""),
+                    product=(sv.get("product", "") if sv is not None else ""),
+                    version=(sv.get("version", "") if sv is not None else ""),
                 )
                 host.ports.append(port)
 

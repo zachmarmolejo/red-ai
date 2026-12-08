@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from red_ai.mcp.server import MCPServer, MCP_TOOLS
+from red_ai.mcp.server import MCP_TOOLS, MCPServer
 
 
 class TestMCPServer:
@@ -33,12 +33,14 @@ class TestMCPServer:
     async def test_initialize(self) -> None:
         """Server should handle initialize request."""
         server = MCPServer()
-        response = await server.handle_request({
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "initialize",
-            "params": {},
-        })
+        response = await server.handle_request(
+            {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "initialize",
+                "params": {},
+            }
+        )
         assert response["id"] == 1
         result = response["result"]
         assert "protocolVersion" in result
@@ -49,12 +51,14 @@ class TestMCPServer:
     async def test_tools_list(self) -> None:
         """Server should return tool list."""
         server = MCPServer()
-        response = await server.handle_request({
-            "jsonrpc": "2.0",
-            "id": 2,
-            "method": "tools/list",
-            "params": {},
-        })
+        response = await server.handle_request(
+            {
+                "jsonrpc": "2.0",
+                "id": 2,
+                "method": "tools/list",
+                "params": {},
+            }
+        )
         assert response["id"] == 2
         tools = response["result"]["tools"]
         assert len(tools) == len(MCP_TOOLS)
@@ -63,12 +67,14 @@ class TestMCPServer:
     async def test_unknown_method(self) -> None:
         """Server should return error for unknown methods."""
         server = MCPServer()
-        response = await server.handle_request({
-            "jsonrpc": "2.0",
-            "id": 3,
-            "method": "nonexistent/method",
-            "params": {},
-        })
+        response = await server.handle_request(
+            {
+                "jsonrpc": "2.0",
+                "id": 3,
+                "method": "nonexistent/method",
+                "params": {},
+            }
+        )
         assert "error" in response
         assert response["error"]["code"] == -32601
 
@@ -76,21 +82,25 @@ class TestMCPServer:
     async def test_unknown_tool_call(self) -> None:
         """Server should return error for unknown tool names."""
         server = MCPServer()
-        response = await server.handle_request({
-            "jsonrpc": "2.0",
-            "id": 4,
-            "method": "tools/call",
-            "params": {"name": "nonexistent_tool", "arguments": {}},
-        })
+        response = await server.handle_request(
+            {
+                "jsonrpc": "2.0",
+                "id": 4,
+                "method": "tools/call",
+                "params": {"name": "nonexistent_tool", "arguments": {}},
+            }
+        )
         assert "error" in response
 
     @pytest.mark.asyncio
     async def test_notification_no_response(self) -> None:
         """Notifications should not generate a response."""
         server = MCPServer()
-        response = await server.handle_request({
-            "jsonrpc": "2.0",
-            "method": "notifications/initialized",
-            "params": {},
-        })
+        response = await server.handle_request(
+            {
+                "jsonrpc": "2.0",
+                "method": "notifications/initialized",
+                "params": {},
+            }
+        )
         assert response == {}

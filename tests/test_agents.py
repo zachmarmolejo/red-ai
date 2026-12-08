@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import pytest
 
+from red_ai.agents.attack_path import AttackPathAgent
 from red_ai.agents.base import Agent, AgentResult
 from red_ai.agents.recon import ReconAgent
-from red_ai.agents.attack_path import AttackPathAgent
 from red_ai.agents.report import ReportAgent
 from red_ai.providers.base import Response, ToolCall
-from tests.conftest import MockProvider, MockTool
+from tests.conftest import MockProvider
 
 
 class TestAgentBase:
@@ -66,9 +66,7 @@ class TestAgentBase:
         responses = [
             Response(
                 content="Calling tool...",
-                tool_calls=[
-                    ToolCall(id=f"call_{i}", name="nmap_scan", arguments={"target": "x"})
-                ],
+                tool_calls=[ToolCall(id=f"call_{i}", name="nmap_scan", arguments={"target": "x"})],
                 stop_reason="tool_use",
             )
             for i in range(20)
@@ -89,9 +87,7 @@ class TestAgentBase:
             responses=[
                 Response(
                     content="",
-                    tool_calls=[
-                        ToolCall(id="call_1", name="nonexistent_tool", arguments={})
-                    ],
+                    tool_calls=[ToolCall(id="call_1", name="nonexistent_tool", arguments={})],
                     stop_reason="tool_use",
                 ),
                 Response(content="Handled error.", stop_reason="end_turn"),

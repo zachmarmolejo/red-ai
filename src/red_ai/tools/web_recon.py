@@ -84,7 +84,9 @@ class WebReconTool:
                 "technologies": technologies,
                 "security_headers": security,
                 "interesting_headers": self._extract_interesting_headers(headers),
-                "redirect_chain": [str(r.url) for r in response.history] if response.history else [],
+                "redirect_chain": (
+                    [str(r.url) for r in response.history] if response.history else []
+                ),
             }
 
         except httpx.ConnectError as e:
@@ -144,10 +146,14 @@ class WebReconTool:
             "missing": missing,
             "score": round(score, 1),
             "grade": (
-                "A" if score >= 80
-                else "B" if score >= 60
-                else "C" if score >= 40
-                else "D" if score >= 20
+                "A"
+                if score >= 80
+                else "B"
+                if score >= 60
+                else "C"
+                if score >= 40
+                else "D"
+                if score >= 20
                 else "F"
             ),
         }

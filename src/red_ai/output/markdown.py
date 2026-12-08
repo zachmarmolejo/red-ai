@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 
@@ -10,7 +10,7 @@ def generate_recon_report(data: dict[str, Any]) -> str:
     """Generate a Markdown recon report from structured data."""
     lines = [
         f"# Reconnaissance Report: {data.get('target', 'Unknown')}",
-        f"**Date:** {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
+        f"**Date:** {datetime.now(UTC).strftime('%Y-%m-%d %H:%M UTC')}",
         "",
         "---",
         "",
@@ -28,12 +28,14 @@ def generate_recon_report(data: dict[str, Any]) -> str:
     # Subdomains
     subdomains = data.get("subdomains", {})
     if subdomains.get("subdomains"):
-        lines.extend([
-            "## Subdomains",
-            "",
-            f"Found **{subdomains['count']}** subdomain(s):",
-            "",
-        ])
+        lines.extend(
+            [
+                "## Subdomains",
+                "",
+                f"Found **{subdomains['count']}** subdomain(s):",
+                "",
+            ]
+        )
         for sub in subdomains["subdomains"]:
             lines.append(f"- `{sub}`")
         lines.append("")
@@ -66,12 +68,14 @@ def generate_recon_report(data: dict[str, Any]) -> str:
     security = web.get("security_headers", {})
     if security:
         grade = security.get("grade", "N/A")
-        lines.extend([
-            "## Security Header Analysis",
-            "",
-            f"**Grade: {grade}** ({security.get('score', 0)}%)",
-            "",
-        ])
+        lines.extend(
+            [
+                "## Security Header Analysis",
+                "",
+                f"**Grade: {grade}** ({security.get('score', 0)}%)",
+                "",
+            ]
+        )
         if security.get("missing"):
             lines.append("**Missing headers:**")
             for h in security["missing"]:
@@ -96,7 +100,7 @@ def generate_vuln_report(data: dict[str, Any]) -> str:
     """Generate a Markdown vulnerability report."""
     lines = [
         "# Vulnerability Report",
-        f"**Date:** {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
+        f"**Date:** {datetime.now(UTC).strftime('%Y-%m-%d %H:%M UTC')}",
         "",
         "---",
         "",
@@ -109,12 +113,14 @@ def generate_vuln_report(data: dict[str, Any]) -> str:
 
     # Summary
     severity_counts = data.get("severity_counts", {})
-    lines.extend([
-        "## Summary",
-        "",
-        f"Total findings: **{len(findings)}**",
-        "",
-    ])
+    lines.extend(
+        [
+            "## Summary",
+            "",
+            f"Total findings: **{len(findings)}**",
+            "",
+        ]
+    )
     for sev, count in sorted(severity_counts.items(), key=lambda x: x[1], reverse=True):
         lines.append(f"- **{sev.upper()}**: {count}")
     lines.append("")
@@ -127,13 +133,15 @@ def generate_vuln_report(data: dict[str, Any]) -> str:
 
         lines.extend([f"## {severity.upper()} Findings", ""])
         for finding in sev_findings:
-            lines.extend([
-                f"### {finding.get('name', 'Unknown')}",
-                "",
-                f"- **Template:** `{finding.get('template_id', '')}`",
-                f"- **URL:** `{finding.get('matched_url', '')}`",
-                f"- **Description:** {finding.get('description', 'N/A')}",
-                "",
-            ])
+            lines.extend(
+                [
+                    f"### {finding.get('name', 'Unknown')}",
+                    "",
+                    f"- **Template:** `{finding.get('template_id', '')}`",
+                    f"- **URL:** `{finding.get('matched_url', '')}`",
+                    f"- **Description:** {finding.get('description', 'N/A')}",
+                    "",
+                ]
+            )
 
     return "\n".join(lines)
